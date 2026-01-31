@@ -1,0 +1,34 @@
+# Environment files (contain secrets)
+.env
+.env.local
+.env.production
+
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Security reports (may contain sensitive info)
+SECURITY_REPORT.md
+
+# Temporary files
+*.tmp
+*.temp
+ssl/
+client/ssl/

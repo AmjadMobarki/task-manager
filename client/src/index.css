@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --board-bg: #0079bf;
+}
+
+body {
+  @apply bg-blue-600 text-gray-900;
+  overflow-x: auto;
+}
+
+/* Custom scrollbar for columns */
+.column-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.column-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.column-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.column-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Trello-like card shadow on hover */
+.trello-card {
+  @apply bg-white rounded-lg shadow-sm cursor-pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.trello-card:hover {
+  @apply shadow-md;
+}
+
+.trello-card.dragging {
+  @apply opacity-50 rotate-3;
+}
+
+/* Column styling */
+.trello-column {
+  @apply bg-gray-200 rounded-xl;
+  min-width: 280px;
+  max-width: 280px;
+  max-height: calc(100vh - 120px);
+}
