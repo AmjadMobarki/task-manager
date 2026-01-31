@@ -44,4 +44,34 @@ router.get('/me', authenticate, async (req, res) => {
   res.json({ user: req.user });
 });
 
+// PUT /api/auth/profile - Update profile
+router.put('/profile', authenticate, async (req, res) => {
+  try {
+    const { name, avatar } = req.body;
+    const data = {};
+    if (name !== undefined) data.name = name;
+    if (avatar !== undefined) data.avatar = avatar;
+    const user = await authService.updateProfile(req.user.id, data);
+    res.json({ user });
+  } catch (error) {
+    console.error('Profile update error:', error);
+    res.status(500).json({ error: 'Failed to update profile' });
+  }
+});
+
+// PUT /api/auth/change-password - Change password
+router.put('/change-password', authenticate, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    await authService.changePassword(req.user.id, currentPassword, newPassword);
+    res.json({ message: 'Password changed successfully' });
+  } catch (error) {
+    console.error('Password change error:', error);
+    if (error.message === 'Current password is incorrect') {
+      return res.status(400).json({ error: error.message });
+    }
+    res.status(500).json({ error: 'Failed to change password' });
+  }
+});
+
 export default router;

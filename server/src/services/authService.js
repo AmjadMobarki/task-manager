@@ -88,6 +88,7 @@ export async function getUserById(id) {
       id: true,
       email: true,
       name: true,
+      avatar: true,
       role: true,
       isActive: true,
       createdAt: true
@@ -112,5 +113,41 @@ export async function updateLastLogin(userId) {
   return prisma.user.update({
     where: { id: userId },
     data: { lastLogin: new Date() }
+  });
+}
+
+// Update profile
+export async function updateProfile(userId, data) {
+  const updateData = {};
+  if (data.name !== undefined) updateData.name = data.name;
+  if (data.avatar !== undefined) updateData.avatar = data.avatar;
+
+  return prisma.user.update({
+    where: { id: userId },
+    data: updateData,
+    select: {
+      id: true,
+      email: true,
+      name: true,
+      avatar: true,
+      role: true,
+      isActive: true,
+      createdAt: true
+    }
+  });
+}
+
+// Change password
+export async function changePassword(userId, currentPassword, newPassword) {
+  const user = await prisma.user.findUnique({ where: { id: userId } });
+  if (!user) throw new Error('User not found');
+
+  const isValid = await bcrypt.compare(currentPassword, user.password);
+  if (!isValid) throw new Error('Current password is incorrect');
+
+  const hashedPassword = await bcrypt.hash(newPassword, 10);
+  await prisma.user.update({
+    where: { id: userId },
+    data: { password: hashedPassword }
   });
 }
